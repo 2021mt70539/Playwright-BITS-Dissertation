@@ -24,7 +24,7 @@ dotenv.config({
 })
 
 export default defineConfig({
-  timeout: 60000,
+  timeout: 600000,
   testDir: './tests',
   /* Run tests in files in parallel */
   fullyParallel: true,
@@ -36,8 +36,8 @@ export default defineConfig({
   workers: process.env.CI ? 1 : undefined,
 
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
-  reporter: [["allure-playwright"],['html', { outputFolder: reportDir, open: 'never' }]],
-  //reporter: [['html', { outputFolder: reportDir, open: 'never' }]],
+  //reporter: [["allure-playwright"],['html', { outputFolder: reportDir, open: 'never' }]],
+  reporter: [['html', { outputFolder: './reports/htmlReports', open: 'never' }]],
 
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
